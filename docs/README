@@ -1,0 +1,40 @@
+# CS330 — Tic-Tac-Toe (Compose + ViewModel)
+**Author:** Daud Khan Sherwani (002353155)
+
+A two-player Tic-Tac-Toe built with **Kotlin + Jetpack Compose + Material 3**.
+All game state lives in a **ViewModel** so it survives rotation; UI is stateless and delegates to the VM. Includes scoreboard, dark/light theme toggle, and winning-cell flash animation.
+
+## Build & Run
+- Android Studio Ladybug (2024.2.x) or newer
+- Android Gradle Plugin / Kotlin: project defaults
+- **Min SDK 24**, Target SDK 34
+- Tested on **Pixel 6 AVD, Android 14 (API 34)**
+
+**Steps:**
+1. Clone the repo and open in Android Studio.
+2. Build → Make Project.
+3. Run on **Pixel 6 (API 34)** emulator (or a device).
+
+## Screenshots
+Portrait (Light):
+![Portrait Light](docs/app-portrait-light.png)
+
+Portrait (Dark):
+![Portrait Dark](docs/app-portrait-dark.png)
+
+Landscape (Light):
+![Landscape Light](docs/app-landscape-light.png)
+
+Landscape (Dark):
+![Landscape Dark](docs/app-landscape-dark.png)
+
+Win Screen:
+![Win](docs/app-win.png)
+
+## Notes on Architecture
+- MVVM: `GameViewModel` holds board, current player, winner, scoreboard, theme.
+- UI (Compose) observes VM state and calls `vm.playAt()`, `vm.resetRound()`, `vm.resetAll()`.
+- Landscape layout shows **Board (left)** and **Controls (right)**.
+
+## LLM Usage
+Used ChatGPT for setup guidance, code organization suggestions, and to generate commented boilerplate. All code was reviewed/understood and modified by me.
